@@ -126,6 +126,7 @@ lociLink.innerHTML=LOCI?`<a href="${LOCI}" target="_blank" rel="noopener"><b>Rea
 newsAll.innerHTML=NEWS.length?NEWS.map(n=>`<div class="row"><div class="ic">🗞️</div><div><b>${n[1]}</b><span>${n[0]}</span><p style="margin:6px 0 0">${n[2]}</p></div></div>`).join(""):"<p>No news posted yet. Follow our WhatsApp channel for the latest updates.</p>";
 const N=[["home","Home"],["about","About"],["governance","Governance"],["faculty","Faculty"],["academic","Academics"],["events","Events"],["tickets","Tickets"],["executives","Executives"],["archive","Archive"],["announcements","News"]];
 nav.innerHTML=N.map(n=>`<a href="#${n[0]}" data-p="${n[0]}" class="${n[0]=='announcements'?'cta':''}">${n[1]}</a>`).join("");
+nav.insertAdjacentHTML("beforeend", '<a href="admin.html" class="cta" aria-label="Open SPAN UNIBEN administrator dashboard">Dashboard</a>');
 mb.onclick=()=>{const o=nav.classList.toggle("o");mb.setAttribute("aria-expanded",o)};
 const st=[];let bk=0;document.querySelectorAll(".ph .w").forEach(w=>{const b=document.createElement("button");b.className="bk";b.textContent="← Back";b.onclick=()=>{st.pop();bk=1;location.hash="#"+(st.length?st[st.length-1]:"home")};w.prepend(b)});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("v");io.unobserve(x.target)}}),{threshold:.1});
