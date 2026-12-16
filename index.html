@@ -148,7 +148,7 @@ addEventListener("hashchange",go);go();
   // Load executives independently; do not make this page wait for unrelated CMS sections.
   load("executives").then(execs=>{
    if(!execs?.length)return;
-   const card=r=>'<div class="c ex h rv"><img src="'+esc(r.image_url||"")+'" alt="'+esc(r.title)+'" loading="lazy" decoding="async"><h3>'+esc(r.title)+'</h3><span class="rl">'+esc(r.extra?.role||"Executive")+'</span>'+(r.extra?.phone?'<br><a href="tel:'+esc(r.extra.phone)+'">📞 '+esc(r.extra.phone)+'</a>':'')+'</div>';
+   const card=r=>'<div class="c ex h"><img src="'+esc(r.image_url||"")+'" alt="'+esc(r.title)+'" loading="lazy" decoding="async"><h3>'+esc(r.title)+'</h3><span class="rl">'+esc(r.extra?.role||"Executive")+'</span>'+(r.extra?.phone?'<br><a href="tel:'+esc(r.extra.phone)+'">📞 '+esc(r.extra.phone)+'</a>':'')+'</div>';
    const top=document.getElementById("exTop"),rest=document.getElementById("ex");
    if(top)top.innerHTML=execs.slice(0,2).map(card).join("");
    if(rest)rest.innerHTML=execs.slice(2).map(card).join("");
