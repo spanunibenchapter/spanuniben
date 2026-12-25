@@ -146,7 +146,7 @@ addEventListener("hashchange",go);go();
    if(rest)rest.innerHTML=execs.slice(2).map(card).join("");
   }).catch(e=>console.warn("SPAN executives load",e));
   const loadSecondary=async()=>{
-  const [ann,events,news,loci,resources,tickets,settings,courseAdvisers,parliamentarians,governanceRoles,faculty,archive]=await Promise.all(["announcements","events","news","loci","academic_resources","ticket_events","website_settings","course_advisers","parliamentarians","governance_roles","faculty","archive"].map(load));
+  const [ann,events,news,loci,resources,tickets,settings,courseAdvisers,parliamentarians,governanceRoles,faculty,archive]=await Promise.all(["announcements","events","news","loci","academic_resources","ticket_settings","website_settings","course_advisers","parliamentarians","governance_roles","faculty","archive"].map(load));
   if(ann?.length){const html=ann.map(r=>rowHTML("📢",r)).join("");const h=document.getElementById("annHome"),a=document.getElementById("annAll");if(h)h.innerHTML=html+'<a href="#announcements">View all →</a>';if(a)a.innerHTML=html}
   const libraryTitle="SPAN IMPERIUM LIBRARY ’27 ❤️🩺";
   if(!ann?.some(r=>r.title===libraryTitle)){
