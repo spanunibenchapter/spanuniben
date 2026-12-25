@@ -109,19 +109,8 @@ tabs.innerHTML=T.map((t,i)=>`<button class="${i?'':'on'}">${t[0]}</button>`).joi
 const D={};/* paste Google Drive folder links here, e.g. D["Past Questions"]="https://drive.google.com/..." */
 res.innerHTML=T.map(t=>D[t[0]]?`<a class="c" href="${D[t[0]]}" target="_blank" rel="noopener"><div class="ic">${t[1]}</div><h3>${t[0]}</h3><p>${t[2]} · Open in Google Drive →</p></a>`:`<div class="c h"><div class="ic">${t[1]}</div><h3>${t[0]}</h3><p>${t[2]} · link coming soon</p></div>`).join("");
 tabs.onclick=e=>{if(e.target.tagName=="BUTTON")[...tabs.children].forEach(b=>b.classList.toggle("on",b==e.target))};
-const TK=[["SPAN Health Week",null],["SPAN Social / Party",null],["Other event (state which)",null]];
-tkEv.innerHTML=TK.map((t,i)=>`<option value="${i}">${t[0]}${t[1]?" · ₦"+t[1]:" · price TBA"}</option>`).join("");
-const tkUpd=()=>{const t=TK[tkEv.value],q=Math.max(1,+tkQty.value||1);tkTot.textContent=t[1]?"Total: ₦"+(t[1]*q).toLocaleString():"Price to be announced"};
-tkEv.onchange=tkQty.oninput=tkUpd;tkUpd();
-tkGo.onclick=()=>{const nm=tkName.value.trim();if(!nm){tkName.focus();return}const t=TK[tkEv.value],q=Math.max(1,+tkQty.value||1);const m=`Hello SPAN UNIBEN, I want ${q} ticket(s) for ${t[0]}.${t[1]?" Total ₦"+(t[1]*q).toLocaleString()+".":""} Name: ${nm}. I will send my payment proof here.`;window.open("https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(m),"_blank")};
-/* ===== EASY EDIT AREA: fill these in when the executives give the details ===== */
-const CFG={name:"",bank:"",acct:"",wa:"2348083805550"};/* ticket account + WhatsApp number (234 format) */
 const LOCI="";/* Google Drive link to The Loci editions */
-const NEWS=[];/* news items, newest first: ["26 Oct 2026","Title","Short text"] */
-/* ================================================================================ */
-acctBox.innerHTML=CFG.acct?`Account Name: <b>${CFG.name}</b><br>Bank: <b>${CFG.bank}</b><br>Account Number: <b>${CFG.acct}</b>`:"<b>Ticket payment account to be announced.</b><br>Ticket sales open once the Association confirms the account.";
-cp.hidden=!CFG.acct;tkGo.disabled=!CFG.acct;if(!CFG.acct){tkGo.textContent="Opens when the account is announced";tkGo.style.opacity=.55}
-cp.onclick=async()=>{try{await navigator.clipboard.writeText(CFG.acct);cp.textContent="Copied ✓"}catch(e){cp.textContent="Select and copy the number above"}};
+const NEWS=[];/* news items, newest first */
 lociLink.innerHTML=LOCI?`<a href="${LOCI}" target="_blank" rel="noopener"><b>Read the latest edition →</b></a>`:"First edition coming soon.";
 newsAll.innerHTML=NEWS.length?NEWS.map(n=>`<div class="row"><div class="ic">🗞️</div><div><b>${n[1]}</b><span>${n[0]}</span><p style="margin:6px 0 0">${n[2]}</p></div></div>`).join(""):"<p>No news posted yet. Follow our WhatsApp channel for the latest updates.</p>";
 const N=[["home","Home"],["about","About"],["governance","Governance"],["faculty","Faculty"],["academic","Academics"],["events","Events"],["tickets","Tickets"],["executives","Executives"],["parliament","Parliament"],["archive","Archive"],["announcements","News"]];
